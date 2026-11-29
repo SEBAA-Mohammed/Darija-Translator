@@ -21,6 +21,7 @@ public class RequestIdFilter extends OncePerRequestFilter {
 
     public static final String REQUEST_ID_HEADER = "X-Request-Id";
     public static final String MDC_KEY = "requestId";
+    public static final String USER_ATTRIBUTE = RequestIdFilter.class.getName() + ".username";
     private static final Logger log = LoggerFactory.getLogger(RequestIdFilter.class);
 
     @Override
@@ -39,11 +40,13 @@ public class RequestIdFilter extends OncePerRequestFilter {
             filterChain.doFilter(request, response);
         } finally {
             long duration = System.currentTimeMillis() - start;
-            String user = request.getUserPrincipal() != null ? request.getUserPrincipal().getName() : "anonymous";
+            Object usernameAttribute = request.getAttribute(USER_ATTRIBUTE);
+            String username = usernameAttribute instanceof String name
+                    ? name
+                    : request.getUserPrincipal() != null ? request.getUserPrincipal().getName() : "anonymous";
             log.info("HTTP {} {} returned {} in {}ms [user: {}]",
-                    request.getMethod(), request.getRequestURI(), response.getStatus(), duration, user);
+                    request.getMethod(), request.getRequestURI(), response.getStatus(), duration, username);
             MDC.remove(MDC_KEY);
-            MDC.clear();
         }
     }
 }

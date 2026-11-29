@@ -15,6 +15,8 @@ import org.ms.backend.exception.ErrorResponse;
 import org.ms.backend.exception.TextTooLongException;
 import org.ms.backend.security.RateLimiterService;
 import org.ms.backend.service.TranslationService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
@@ -27,6 +29,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api")
 @Tag(name = "Translator", description = "LLM-powered Moroccan Arabic (Darija) translation API")
 public class TranslatorResource {
+
+    private static final Logger log = LoggerFactory.getLogger(TranslatorResource.class);
 
     private final TranslationService translationService;
     private final RateLimiterService rateLimiterService;
@@ -68,7 +72,14 @@ public class TranslatorResource {
             throw new TextTooLongException("Input text exceeds maximum allowed length of " + maxLen + " characters");
         }
 
-        TranslationResponse response = translationService.translate(request);
-        return ResponseEntity.ok(response);
+        long startTime = System.currentTimeMillis();
+        try {
+            TranslationResponse response = translationService.translate(request);
+            return ResponseEntity.ok(response);
+        } finally {
+            long latencyMs = System.currentTimeMillis() - startTime;
+            log.info("Translation completed [username={}, textLength={}, latencyMs={}]",
+                    username, request.text().length(), latencyMs);
+        }
     }
 }

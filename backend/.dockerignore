@@ -1,6 +1,11 @@
 target
 .git
 .gitignore
+.env
+.env.*
+data
+*.db
+*.db-*
 Dockerfile
 *.iml
 *.class
