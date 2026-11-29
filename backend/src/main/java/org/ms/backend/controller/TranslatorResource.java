@@ -8,12 +8,16 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.ms.backend.config.AppProperties;
 import org.ms.backend.dto.TranslationRequest;
 import org.ms.backend.dto.TranslationResponse;
 import org.ms.backend.exception.ErrorResponse;
+import org.ms.backend.exception.TextTooLongException;
+import org.ms.backend.security.RateLimiterService;
 import org.ms.backend.service.TranslationService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -25,9 +29,15 @@ import org.springframework.web.bind.annotation.RestController;
 public class TranslatorResource {
 
     private final TranslationService translationService;
+    private final RateLimiterService rateLimiterService;
+    private final AppProperties appProperties;
 
-    public TranslatorResource(TranslationService translationService) {
+    public TranslatorResource(TranslationService translationService,
+                              RateLimiterService rateLimiterService,
+                              AppProperties appProperties) {
         this.translationService = translationService;
+        this.rateLimiterService = rateLimiterService;
+        this.appProperties = appProperties;
     }
 
     @PostMapping("/translate")
@@ -48,7 +58,16 @@ public class TranslatorResource {
             @ApiResponse(responseCode = "502", description = "Upstream LLM failure or malformed LLM response",
                     content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
     })
-    public ResponseEntity<TranslationResponse> translate(@Valid @RequestBody TranslationRequest request) {
+    public ResponseEntity<TranslationResponse> translate(@Valid @RequestBody TranslationRequest request,
+                                                         Authentication authentication) {
+        String username = authentication != null ? authentication.getName() : "anonymous";
+        rateLimiterService.checkRateLimit("user:" + username);
+
+        int maxLen = appProperties.limits().maxTextLength();
+        if (request.text().length() > maxLen) {
+            throw new TextTooLongException("Input text exceeds maximum allowed length of " + maxLen + " characters");
+        }
+
         TranslationResponse response = translationService.translate(request);
         return ResponseEntity.ok(response);
     }
