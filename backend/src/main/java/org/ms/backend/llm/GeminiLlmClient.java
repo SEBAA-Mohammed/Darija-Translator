@@ -5,6 +5,7 @@ import org.ms.backend.config.AppProperties;
 import org.ms.backend.exception.LlmException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.http.MediaType;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
@@ -27,6 +28,7 @@ public class GeminiLlmClient implements LlmClient {
     private final RestClient restClient;
     private final AppProperties.GeminiProperties geminiConfig;
 
+    @Autowired
     public GeminiLlmClient(AppProperties appProperties, RestClient.Builder restClientBuilder) {
         this(appProperties, buildRestClient(appProperties.llm().gemini(), restClientBuilder));
     }
