@@ -5,6 +5,7 @@ import org.ms.backend.config.AppProperties;
 import org.ms.backend.exception.LlmException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.http.MediaType;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
@@ -24,6 +25,7 @@ public class OllamaLlmClient implements LlmClient {
     private final RestClient restClient;
     private final AppProperties.OllamaProperties ollamaConfig;
 
+    @Autowired
     public OllamaLlmClient(AppProperties appProperties, RestClient.Builder restClientBuilder) {
         this(appProperties, buildRestClient(appProperties.llm().ollama(), restClientBuilder));
     }
