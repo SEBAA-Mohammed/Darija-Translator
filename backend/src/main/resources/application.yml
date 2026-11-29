@@ -1,0 +1,46 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: darija-translator-backend
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:default}
+  sql:
+    init:
+      mode: always
+
+app:
+  llm:
+    provider: ${APP_LLM_PROVIDER:gemini}
+    gemini:
+      model: ${APP_LLM_GEMINI_MODEL:gemini-2.5-flash}
+      api-key: ${GEMINI_API_KEY:}
+      connect-timeout-seconds: ${APP_LLM_GEMINI_CONNECT_TIMEOUT_SECONDS:5}
+      read-timeout-seconds: ${APP_LLM_GEMINI_READ_TIMEOUT_SECONDS:30}
+    ollama:
+      base-url: ${APP_LLM_OLLAMA_BASE_URL:http://localhost:11434}
+      model: ${APP_LLM_OLLAMA_MODEL:qwen2.5:3b}
+      connect-timeout-seconds: 5
+      read-timeout-seconds: 60
+  security:
+    registration-enabled: ${APP_SECURITY_REGISTRATION_ENABLED:true}
+    seed-user:
+      username: ${APP_USER:}
+      password: ${APP_PASSWORD:}
+  cors:
+    allowed-origins:
+      - "http://localhost:5173"
+      - "chrome-extension://*"
+  limits:
+    max-text-length: ${APP_LIMITS_MAX_TEXT_LENGTH:5000}
+  rate-limit:
+    per-minute: ${APP_RATE_LIMIT_PER_MINUTE:30}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+    enabled: true
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true

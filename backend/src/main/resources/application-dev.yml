@@ -1,0 +1,9 @@
+app:
+  security:
+    seed-user:
+      username: ${APP_USER:student}
+      password: ${APP_PASSWORD:changeme}
+
+springdoc:
+  swagger-ui:
+    enabled: true
