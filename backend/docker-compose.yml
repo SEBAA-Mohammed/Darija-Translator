@@ -16,6 +16,16 @@ services:
       - data-volume:/app/data
     restart: unless-stopped
 
+  ollama:
+    image: ollama/ollama:latest
+    profiles:
+      - ollama
+    volumes:
+      - ollama-data:/root/.ollama
+    restart: unless-stopped
+
 volumes:
   data-volume:
+    driver: local
+  ollama-data:
     driver: local

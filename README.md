@@ -43,6 +43,16 @@ fallback credentials `student` / `changeme`; set `APP_USER`, `APP_PASSWORD`,
 and `GEMINI_API_KEY` in the shell or a `backend/.env` file before exposing it
 outside your machine.
 
+To use Ollama instead, start its optional service and select the provider:
+
+```bash
+APP_LLM_PROVIDER=ollama docker compose --profile ollama up --build -d
+docker compose --profile ollama exec ollama ollama pull qwen2.5:3b
+```
+
+In Windows PowerShell, use `$env:APP_LLM_PROVIDER = "ollama"` before running
+the first command.
+
 ## API Endpoints
 | Method | Path | Auth | Description |
 |--------|------|------|-------------|
