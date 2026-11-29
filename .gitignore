@@ -1,0 +1,35 @@
+# Build output
+target/
+**/target/
+build/
+dist/
+
+# Logs
+*.log
+logs/
+
+# Environment and secrets
+.env
+.env.local
+*.env
+
+# SQLite Databases and storage
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# IDE & Editor files
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.classpath
+.project
+.settings/
+.springBeans
+.sts4-cache
+.DS_Store
+Thumbs.db

@@ -4,6 +4,22 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 
+# Logs
+*.log
+logs/
+
+# Secrets and environment
+.env
+.env.local
+*.env
+
+# SQLite databases & data folder
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
 ### STS ###
 .apt_generated
 .classpath
