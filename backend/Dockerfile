@@ -21,8 +21,13 @@ RUN ./mvnw -B package -DskipTests
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 
-# Copy the jar from the build stage
-COPY --from=build /app/target/*.jar app.jar
+RUN addgroup -S -g 10001 spring \
+    && adduser -S -u 10001 -G spring spring \
+    && mkdir -p /app/data \
+    && chown spring:spring /app/data
+
+COPY --from=build --chown=spring:spring /app/target/*.jar app.jar
 
 EXPOSE 8080
-ENTRYPOINT ["java","-jar","app.jar"]
+USER spring
+ENTRYPOINT ["java", "-jar", "app.jar"]

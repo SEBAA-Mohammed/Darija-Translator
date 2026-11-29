@@ -1,6 +1,10 @@
 server:
   port: 8080
 
+logging:
+  pattern:
+    level: "%5p [requestId:%X{requestId}]"
+
 spring:
   application:
     name: darija-translator-backend
