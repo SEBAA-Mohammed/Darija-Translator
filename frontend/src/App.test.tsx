@@ -10,6 +10,23 @@ afterEach(() => {
 
 describe("translator app", () => {
   it("validates credentials, translates text, and renders the result", async () => {
+    const spoken: { lang: string; text: string }[] = [];
+    const voice = { lang: "ar-MA" };
+    class MockUtterance {
+      lang = "";
+      voice: unknown = null;
+      text: string;
+      constructor(text: string) {
+        this.text = text;
+        spoken.push(this);
+      }
+    }
+    vi.stubGlobal("SpeechSynthesisUtterance", MockUtterance);
+    vi.stubGlobal("speechSynthesis", {
+      getVoices: () => [voice],
+      cancel: vi.fn(),
+      speak: vi.fn(),
+    });
     const fetchMock = vi
       .fn()
       .mockResolvedValueOnce(
@@ -47,5 +64,10 @@ describe("translator app", () => {
     expect(JSON.parse(fetchMock.mock.calls[1][1].body).text).toBe(
       "Good morning",
     );
+    fireEvent.click(screen.getAllByRole("button", { name: "Listen" })[1]);
+    expect(spoken.at(-1)).toMatchObject({
+      lang: "ar-MA",
+      text: "صباح الخير",
+    });
   });
 });

@@ -27,6 +27,19 @@ const LANGUAGES: [string, string][] = [
   ["zh", "Chinese"],
 ];
 const HISTORY_KEY = "darija-history";
+const SPEECH_LOCALES: Record<string, string> = {
+  auto: "en-US",
+  en: "en-US",
+  fr: "fr-FR",
+  es: "es-ES",
+  ar: "ar-MA",
+  de: "de-DE",
+  it: "it-IT",
+  pt: "pt-PT",
+  nl: "nl-NL",
+  ja: "ja-JP",
+  zh: "zh-CN",
+};
 
 function loadHistory(): HistoryEntry[] {
   try {
@@ -149,7 +162,7 @@ function AppContent() {
         ].slice(0, 30),
       );
       announce("Translation ready");
-      if (autoRead) speak(response.translation, response.script);
+      if (autoRead) speak(response.translation, "ar-MA");
     } catch (cause) {
       if (cause instanceof DOMException && cause.name === "AbortError") return;
       if (cause instanceof ApiError && cause.status === 401) {
@@ -167,28 +180,26 @@ function AppContent() {
     }
   }
 
-  function speak(value: string, outputScript: Script) {
+  function speak(value: string, locale: string) {
     if (!("speechSynthesis" in window)) {
       announce("Speech playback is not supported in this browser.", "error");
       return;
     }
     const voices = window.speechSynthesis.getVoices();
-    const arabicVoices = voices.filter((voice) =>
-      voice.lang.toLowerCase().startsWith("ar"),
-    );
+    const normalizedLocale = locale.toLowerCase();
+    const languagePrefix = normalizedLocale.split("-")[0];
     const voice =
-      outputScript === "arabic"
-        ? arabicVoices.find((item) => item.lang.toLowerCase() === "ar-ma") ||
-          arabicVoices[0]
-        : voices.find((item) => item.lang.toLowerCase().startsWith("en"));
-    if (outputScript === "arabic" && !voice) {
+      voices.find((item) => item.lang.toLowerCase() === normalizedLocale) ||
+      voices.find((item) =>
+        item.lang.toLowerCase().startsWith(`${languagePrefix}-`),
+      );
+    if (languagePrefix === "ar" && !voice) {
       announce("No Arabic voice is available on this device.", "error");
       return;
     }
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(value);
-    utterance.lang =
-      outputScript === "arabic" ? voice?.lang || "ar-MA" : "en-US";
+    utterance.lang = voice?.lang || locale;
     if (voice) utterance.voice = voice;
     window.speechSynthesis.speak(utterance);
   }
@@ -327,9 +338,9 @@ function AppContent() {
       onRetry={() => onTranslate()}
       onSignOut={() => signOut()}
       onSpeakResult={() => {
-        if (result) speak(result.translation, result.script);
+        if (result) speak(result.translation, "ar-MA");
       }}
-      onSpeakSource={() => speak(text, "latin")}
+      onSpeakSource={() => speak(text, SPEECH_LOCALES[language] || "en-US")}
       onTextKeyDown={onTextKeyDown}
       onToggleListening={() => {
         if (listening) recognition.current?.stop();
