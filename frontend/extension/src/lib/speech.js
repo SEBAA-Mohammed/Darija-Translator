@@ -7,7 +7,7 @@ export function createRecognition(language, { onResult, onEnd, onError }) {
   recognition.interimResults = true;
   recognition.continuous = false;
   recognition.onresult = (event) => {
-    let transcript = '';
+    let transcript = "";
     for (let index = event.resultIndex; index < event.results.length; index += 1) {
       transcript += event.results[index][0].transcript;
     }
@@ -19,16 +19,23 @@ export function createRecognition(language, { onResult, onEnd, onError }) {
 }
 
 /** Speak text with a Moroccan Arabic voice where available. */
-export function speak(text, { language = 'ar-MA', onEnd } = {}) {
-  if (!window.speechSynthesis || !text.trim()) return { ok: false, reason: 'unavailable' };
+export function speak(text, { language = "ar-MA", onEnd } = {}) {
+  if (!window.speechSynthesis || !text.trim()) return { ok: false, reason: "unavailable" };
   const voices = window.speechSynthesis.getVoices();
-  const arabicVoices = voices.filter((voice) => voice.lang.toLowerCase().startsWith('ar'));
-  if (language.startsWith('ar') && arabicVoices.length === 0) {
-    return { ok: false, reason: 'no-arabic-voice' };
+  const arabicVoices = voices.filter((voice) => voice.lang.toLowerCase().startsWith("ar"));
+  if (language.startsWith("ar") && arabicVoices.length === 0) {
+    return { ok: false, reason: "no-arabic-voice" };
   }
   const utterance = new SpeechSynthesisUtterance(text);
-  const exactVoice = voices.find((voice) => voice.lang.toLowerCase() === language.toLowerCase());
-  utterance.voice = exactVoice || arabicVoices.find((voice) => voice.lang.toLowerCase() === 'ar-ma') || arabicVoices.find((voice) => voice.lang.toLowerCase() === 'ar-sa') || arabicVoices[0] || null;
+  const normalizedLanguage = language.toLowerCase();
+  const matchingVoice = voices.find((voice) =>
+    voice.lang.toLowerCase().startsWith(normalizedLanguage),
+  );
+  const arabicVoice =
+    arabicVoices.find((voice) => voice.lang.toLowerCase() === "ar-ma") ||
+    arabicVoices.find((voice) => voice.lang.toLowerCase() === "ar-sa") ||
+    arabicVoices[0];
+  utterance.voice = matchingVoice || (normalizedLanguage.startsWith("ar") ? arabicVoice : null);
   utterance.lang = utterance.voice?.lang || language;
   utterance.onend = onEnd;
   window.speechSynthesis.speak(utterance);
