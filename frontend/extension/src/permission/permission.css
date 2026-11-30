@@ -1,0 +1,85 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: light dark;
+  font:
+    15px/1.65 system-ui,
+    sans-serif;
+  color: #18312f;
+  background: #f2f7f5;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+main {
+  width: min(440px, 100%);
+  padding: 34px;
+  border: 1px solid #d9e6e1;
+  border-radius: 22px;
+  background: white;
+  box-shadow: 0 18px 60px #153b3218;
+}
+.mark {
+  display: grid;
+  width: 50px;
+  height: 50px;
+  place-items: center;
+  border-radius: 16px;
+  background: #0b776c;
+  color: white;
+  font-size: 22px;
+}
+.eyebrow {
+  margin: 22px 0 0;
+  color: #0b776c;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+h1 {
+  margin: 4px 0 10px;
+  font-size: 27px;
+  letter-spacing: -0.04em;
+}
+main > p:not(.eyebrow) {
+  color: #6b7d79;
+}
+button {
+  min-height: 46px;
+  padding: 0 17px;
+  border: 0;
+  border-radius: 12px;
+  background: #0b776c;
+  color: white;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+button:focus-visible {
+  outline: 3px solid #55c6b8;
+  outline-offset: 3px;
+}
+#permission-status {
+  min-height: 24px;
+  color: #0b776c;
+  font-size: 13px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color: #e5f0ec;
+    background: #111d20;
+  }
+  main {
+    border-color: #304542;
+    background: #192829;
+    box-shadow: none;
+  }
+  main > p:not(.eyebrow) {
+    color: #a6bab4;
+  }
+}
