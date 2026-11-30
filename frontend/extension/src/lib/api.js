@@ -9,21 +9,21 @@ export function normalizeBackendUrl(value) {
   return url.href.replace(/\/+$/, "");
 }
 
-function isLocalBackend(url) {
-  return url.hostname === "localhost" || url.hostname === "127.0.0.1" || url.hostname === "[::1]";
+function hasManifestBackendAccess(url) {
+  return url.origin === "http://localhost:8080" || url.origin === "http://127.0.0.1:8080";
 }
 
-/** Check whether the optional custom backend origin is already permitted. */
+/** Check whether a custom backend origin is already permitted. */
 export async function ensureBackendPermission(baseUrl) {
   const url = new URL(normalizeBackendUrl(baseUrl));
-  if (isLocalBackend(url)) return true;
+  if (hasManifestBackendAccess(url)) return true;
   return chrome.permissions.contains({ origins: [`${url.origin}/*`] });
 }
 
 /** Request optional network permission during an explicit user action. */
 export function requestBackendPermission(baseUrl) {
   const url = new URL(normalizeBackendUrl(baseUrl));
-  if (isLocalBackend(url)) return Promise.resolve(true);
+  if (hasManifestBackendAccess(url)) return Promise.resolve(true);
   return chrome.permissions.request({ origins: [`${url.origin}/*`] });
 }
 

@@ -399,7 +399,9 @@ chrome.runtime.onMessage.addListener((message) => {
   if (message?.type === MESSAGE.SELECTION_EMPTY)
     announce("Select text on the page before using the shortcut.");
   if (message?.type === MESSAGE.SELECTION_UNAVAILABLE)
-    announce("This page restricts selection access. Use a regular webpage or copy text into the panel.");
+    announce(
+      "This page restricts selection access. Use a regular webpage or copy text into the panel.",
+    );
 });
 
 chrome.storage.onChanged.addListener((changes, area) => {
