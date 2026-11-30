@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Microphone permission</title>
+    <link rel="stylesheet" href="./permission.css" />
+  </head>
+  <body>
+    <main>
+      <div class="mark" aria-hidden="true">◉</div>
+      <p class="eyebrow">VOICE INPUT</p>
+      <h1>Allow microphone access</h1>
+      <p>
+        Chrome sometimes needs a focused page to ask for microphone permission. Allow it here, then
+        return to the translator panel and tap the microphone again.
+      </p>
+      <button id="request-mic" type="button">Request microphone access</button>
+      <p id="permission-status" role="status" aria-live="polite"></p>
+    </main>
+    <script type="module" src="./permission.js"></script>
+  </body>
+</html>
