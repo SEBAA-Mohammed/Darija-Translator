@@ -10,38 +10,147 @@
   <body>
     <main class="settings-shell">
       <header class="settings-header">
-        <span class="brand-mark" aria-hidden="true">د</span>
-        <div><p class="eyebrow">DARija TRANSLATOR</p><h1>Extension settings</h1><p class="subheading">Connect the extension to your Darija translation service.</p></div>
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <div>
+          <p class="eyebrow">DARIJA TRANSLATOR</p>
+          <h1>Extension settings</h1>
+          <p class="subheading">Connect the extension to your Darija translation service.</p>
+        </div>
       </header>
       <form id="settings-form">
         <section class="card" aria-labelledby="server-title">
-          <div class="section-heading"><div><p class="eyebrow">CONNECTION</p><h2 id="server-title">Backend service</h2></div><span class="section-index">01</span></div>
-          <label for="backend-url">Backend URL</label>
-          <input id="backend-url" name="backendUrl" type="url" required autocomplete="url" placeholder="http://localhost:8080" />
-          <div class="field-grid">
-            <div><label for="username">Username</label><input id="username" name="username" autocomplete="username" /></div>
-            <div><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" /></div>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">CONNECTION</p>
+              <h2 id="server-title">Backend service</h2>
+            </div>
+            <span class="section-index">01</span>
           </div>
-          <p class="hint">Credentials are stored in this browser&apos;s extension storage. Use HTTPS for a remote backend.</p>
-          <div class="button-row"><button class="button button-primary" id="save-settings" type="submit">Save settings</button><button class="button button-secondary" id="test-connection" type="button">Test connection</button></div>
+          <label for="backend-url">Backend URL</label>
+          <input
+            id="backend-url"
+            name="backendUrl"
+            type="url"
+            required
+            autocomplete="url"
+            placeholder="http://localhost:8080"
+          />
+          <div class="field-grid">
+            <div>
+              <label for="username">Username</label
+              ><input id="username" name="username" autocomplete="username" />
+            </div>
+            <div>
+              <label for="password">Password</label
+              ><input
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+              />
+            </div>
+          </div>
+          <p class="hint">
+            Credentials are stored in this browser&apos;s extension storage. Use HTTPS for a remote
+            backend.
+          </p>
+          <div class="button-row">
+            <button class="button button-primary" id="save-settings" type="submit">
+              Save settings</button
+            ><button class="button button-secondary" id="test-connection" type="button">
+              Test connection
+            </button>
+          </div>
           <p class="status" id="connection-status" role="status" aria-live="polite"></p>
         </section>
         <section class="card" aria-labelledby="translation-title">
-          <div class="section-heading"><div><p class="eyebrow">PREFERENCES</p><h2 id="translation-title">Translation defaults</h2></div><span class="section-index">02</span></div>
-          <div class="field-grid">
-            <div><label for="default-script">Darija script</label><select id="default-script" name="script"><option value="arabic">Arabic letters</option><option value="latin">Latin letters (Arabizi)</option></select></div>
-            <div><label for="source-language">Source language</label><select id="source-language" name="sourceLanguage"><option value="auto">Auto detect</option><option value="en">English</option><option value="fr">French</option><option value="es">Spanish</option><option value="ar">Arabic</option><option value="de">German</option><option value="it">Italian</option><option value="pt">Portuguese</option><option value="nl">Dutch</option></select></div>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">PREFERENCES</p>
+              <h2 id="translation-title">Translation defaults</h2>
+            </div>
+            <span class="section-index">02</span>
           </div>
-          <div class="field-grid"><div><label for="voice-language">Voice input language</label><select id="voice-language" name="voiceLanguage"><option value="en-US">English (US)</option><option value="fr-FR">French</option><option value="es-ES">Spanish</option><option value="ar-MA">Arabic (Morocco)</option><option value="ar-SA">Arabic (Saudi Arabia)</option></select></div></div>
+          <div class="field-grid">
+            <div>
+              <label for="default-script">Darija script</label
+              ><select id="default-script" name="script">
+                <option value="arabic">Arabic letters</option>
+                <option value="latin">Latin letters (Arabizi)</option>
+              </select>
+            </div>
+            <div>
+              <label for="source-language">Source language</label
+              ><select id="source-language" name="sourceLanguage">
+                <option value="auto">Auto detect</option>
+                <option value="en">English</option>
+                <option value="fr">French</option>
+                <option value="es">Spanish</option>
+                <option value="ar">Arabic</option>
+                <option value="de">German</option>
+                <option value="it">Italian</option>
+                <option value="pt">Portuguese</option>
+                <option value="nl">Dutch</option>
+                <option value="ja">Japanese</option>
+                <option value="zh">Chinese</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-grid">
+            <div>
+              <label for="voice-language">Voice input language</label
+              ><select id="voice-language" name="voiceLanguage">
+                <option value="en-US">English (US)</option>
+                <option value="fr-FR">French</option>
+                <option value="es-ES">Spanish</option>
+                <option value="ar-MA">Arabic (Morocco)</option>
+                <option value="ar-SA">Arabic (Saudi Arabia)</option>
+              </select>
+            </div>
+          </div>
         </section>
         <section class="card" aria-labelledby="capture-title">
-          <div class="section-heading"><div><p class="eyebrow">WORKFLOW</p><h2 id="capture-title">Capture and speech</h2></div><span class="section-index">03</span></div>
-          <label class="toggle-row"><span><strong>Capture copied text</strong><small>Put copied webpage text in the panel for you to review.</small></span><input id="capture-copied-text" name="captureCopiedText" type="checkbox" /></label>
-          <label class="toggle-row"><span><strong>Auto-translate copied text</strong><small>Start translating as soon as copied text arrives.</small></span><input id="auto-translate-captured-text" name="autoTranslateCapturedText" type="checkbox" /></label>
-          <label class="toggle-row"><span><strong>Read clipboard on panel focus</strong><small>Fallback for restricted pages. Clipboard access is only attempted when the panel gains focus.</small></span><input id="read-clipboard-on-focus" name="readClipboardOnFocus" type="checkbox" /></label>
-          <label class="toggle-row"><span><strong>Read translation aloud automatically</strong><small>Speak the result after a voice-input translation completes.</small></span><input id="auto-read-aloud" name="autoReadAloud" type="checkbox" /></label>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">WORKFLOW</p>
+              <h2 id="capture-title">Capture and speech</h2>
+            </div>
+            <span class="section-index">03</span>
+          </div>
+          <label class="toggle-row"
+            ><span
+              ><strong>Capture copied text</strong
+              ><small>Put copied webpage text in the panel for you to review.</small></span
+            ><input id="capture-copied-text" name="captureCopiedText" type="checkbox"
+          /></label>
+          <label class="toggle-row"
+            ><span
+              ><strong>Auto-translate copied text</strong
+              ><small>Start translating as soon as copied text arrives.</small></span
+            ><input
+              id="auto-translate-captured-text"
+              name="autoTranslateCapturedText"
+              type="checkbox"
+          /></label>
+          <label class="toggle-row"
+            ><span
+              ><strong>Read clipboard on panel focus</strong
+              ><small
+                >Fallback for restricted pages. Clipboard access is only attempted when the panel
+                gains focus.</small
+              ></span
+            ><input id="read-clipboard-on-focus" name="readClipboardOnFocus" type="checkbox"
+          /></label>
+          <label class="toggle-row"
+            ><span
+              ><strong>Read translation aloud automatically</strong
+              ><small>Speak the result after a voice-input translation completes.</small></span
+            ><input id="auto-read-aloud" name="autoReadAloud" type="checkbox"
+          /></label>
         </section>
-        <p class="footer-note">Settings stay on this device. Review the README for permissions and security details.</p>
+        <p class="footer-note">
+          Settings stay on this device. Review the README for permissions and security details.
+        </p>
       </form>
     </main>
     <script type="module" src="./options.js"></script>
