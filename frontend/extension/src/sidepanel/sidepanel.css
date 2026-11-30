@@ -1,0 +1,15 @@
+* { box-sizing: border-box; }
+:root { color-scheme: light dark; font: 15px/1.5 system-ui, sans-serif; }
+body { margin: 0; background: #f5f7fb; color: #13202b; }
+.app-shell { display: flex; flex-direction: column; gap: 14px; padding: 20px; }
+.brand-header { display: flex; align-items: center; gap: 12px; }
+.brand-mark { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 14px; background: #0d766e; color: white; font-weight: 800; }
+.eyebrow { margin: 0; color: #0d766e; font-size: 10px; font-weight: 800; letter-spacing: .13em; }
+h1 { margin: 2px 0 0; font-size: 20px; letter-spacing: -.03em; }
+.muted { color: #63717c; margin: 0; }
+label { font-size: 13px; font-weight: 700; }
+textarea { width: 100%; resize: vertical; padding: 12px; border: 1px solid #d5dee6; border-radius: 12px; background: white; color: inherit; font: inherit; }
+button { min-height: 44px; border: 0; border-radius: 12px; background: #0d766e; color: white; font: inherit; font-weight: 700; cursor: pointer; }
+button:focus-visible, textarea:focus-visible { outline: 3px solid #50c9bb; outline-offset: 2px; }
+#status { min-height: 24px; color: #63717c; }
+@media (prefers-color-scheme: dark) { body { background: #111b23; color: #eff7f7; } .muted, #status { color: #afc2c8; } textarea { background: #17252e; border-color: #3a505d; } }
