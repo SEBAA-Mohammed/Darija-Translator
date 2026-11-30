@@ -57,7 +57,7 @@ h1 {
 }
 .subheading {
   margin: 6px 0 0;
-  color: #6a797c;
+  color: #586b67;
 }
 #settings-form {
   display: flex;
@@ -83,7 +83,7 @@ h2 {
   letter-spacing: -0.025em;
 }
 .section-index {
-  color: #afc3bf;
+  color: #657572;
   font-size: 12px;
   font-weight: 750;
 }
@@ -107,7 +107,7 @@ select {
 input:focus-visible,
 select:focus-visible,
 button:focus-visible {
-  outline: 3px solid #55c6b8;
+  outline: 3px solid #0b776c;
   outline-offset: 2px;
 }
 .field-grid {
@@ -117,7 +117,7 @@ button:focus-visible {
 }
 .hint,
 .footer-note {
-  color: #738287;
+  color: #586b67;
   font-size: 12px;
 }
 .hint {
@@ -177,7 +177,7 @@ button:focus-visible {
 }
 .toggle-row small {
   margin-top: 2px;
-  color: #738287;
+  color: #586b67;
   font-size: 12px;
 }
 .toggle-row input {
@@ -222,7 +222,7 @@ button:focus-visible {
     color: #a3b7b5;
   }
   .section-index {
-    color: #627a78;
+    color: #a3b7b5;
   }
   input:not([type="checkbox"]),
   select {
@@ -235,7 +235,19 @@ button:focus-visible {
     border-color: #35504d;
     color: #deefeb;
   }
+  .eyebrow,
+  .status {
+    color: #6bd1c3;
+  }
+  .status[data-error="true"] {
+    color: #ffb6ac;
+  }
   .toggle-row {
     border-color: #2a3d3d;
+  }
+  input:focus-visible,
+  select:focus-visible,
+  button:focus-visible {
+    outline-color: #55c6b8;
   }
 }

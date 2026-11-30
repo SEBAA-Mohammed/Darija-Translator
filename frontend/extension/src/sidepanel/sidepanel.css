@@ -73,7 +73,7 @@ h1 {
 }
 .intro {
   margin: -9px 0 0;
-  color: #728281;
+  color: #586b67;
   font-size: 12px;
 }
 .source-card,
@@ -95,7 +95,7 @@ h1 {
   font-weight: 750;
 }
 .character-count {
-  color: #859391;
+  color: #657572;
   font-size: 10px;
   font-variant-numeric: tabular-nums;
 }
@@ -176,7 +176,7 @@ textarea::placeholder {
   flex-direction: column;
   gap: 5px;
   min-width: 0;
-  color: #758481;
+  color: #586b67;
   font-size: 10px;
 }
 .compact-select select {
@@ -222,7 +222,7 @@ textarea::placeholder {
 .button-shortcut {
   flex: 0 0 auto;
   margin-left: auto;
-  color: #b9e3dc;
+  color: #e7fffa;
   font-size: 10px;
   font-weight: 600;
   white-space: nowrap;
@@ -297,8 +297,7 @@ textarea::placeholder {
   margin: 15px 0 11px;
   color: #173b37;
   font:
-    22px/1.8 "Noto Naskh Arabic",
-    "Noto Sans Arabic",
+    22px/1.8     "Noto Naskh Arabic",
     Tahoma,
     sans-serif;
   overflow-wrap: anywhere;
@@ -314,7 +313,7 @@ textarea::placeholder {
   display: flex;
   align-items: center;
   gap: 7px;
-  color: #82908e;
+  color: #657572;
   font-size: 10px;
 }
 .meta-dot {
@@ -346,7 +345,7 @@ textarea::placeholder {
   padding: 13px 14px;
   border: 1px dashed #d4e2dd;
   border-radius: 14px;
-  color: #7a8986;
+  color: #586b67;
   font-size: 12px;
   line-height: 1.65;
 }
@@ -408,7 +407,7 @@ textarea::placeholder {
 }
 .collection-main span {
   margin-top: 2px;
-  color: #82908e;
+  color: #657572;
   font-size: 10px;
 }
 .delete-item {
@@ -471,7 +470,7 @@ a:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 summary:focus-visible {
-  outline: 3px solid #54c6b7;
+  outline: 3px solid #0b776c;
   outline-offset: 2px;
 }
 [hidden] {
@@ -484,6 +483,9 @@ summary:focus-visible {
   }
   body {
     background: radial-gradient(ellipse at 96% 0, #1a3b37 0, transparent 34%), #111d20;
+  }
+  .eyebrow {
+    color: #6bd1c3;
   }
   .intro,
   .compact-select,
@@ -556,5 +558,12 @@ summary:focus-visible {
   .error-banner button {
     background: #563431;
     color: #ffd6cf;
+  }
+  button:focus-visible,
+  a:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible {
+    outline-color: #55c6b8;
   }
 }
