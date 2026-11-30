@@ -67,7 +67,10 @@ export async function getSavedPhrases() {
 export async function savePhrase(translation) {
   const phrases = await getSavedPhrases();
   if (phrases.some((phrase) => phrase.translation === translation.translation)) return phrases;
-  const next = [{ ...translation, id: crypto.randomUUID(), createdAt: Date.now() }, ...phrases];
+  const next = [
+    { ...translation, id: crypto.randomUUID(), createdAt: Date.now() },
+    ...phrases,
+  ].slice(0, 50);
   await chrome.storage.local.set({ [SAVED_KEY]: next });
   return next;
 }
