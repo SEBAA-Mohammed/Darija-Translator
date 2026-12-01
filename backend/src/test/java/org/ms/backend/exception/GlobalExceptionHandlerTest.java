@@ -1,10 +1,19 @@
 package org.ms.backend.exception;
 
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.mock.web.MockHttpServletRequest;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.context.SecurityContextHolder;
+
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -12,6 +21,45 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 class GlobalExceptionHandlerTest {
 
     private final GlobalExceptionHandler handler = new GlobalExceptionHandler();
+
+    @AfterEach
+    void clearSecurityContext() {
+        SecurityContextHolder.clearContext();
+    }
+
+    @Test
+    @DisplayName("Should return 401 with Basic challenge for anonymous access denial")
+    void testAnonymousAccessDeniedIsUnauthorized() {
+        SecurityContextHolder.getContext().setAuthentication(new AnonymousAuthenticationToken(
+                "test-key", "anonymousUser", List.of(new SimpleGrantedAuthority("ROLE_ANONYMOUS"))
+        ));
+        MockHttpServletRequest request = new MockHttpServletRequest("POST", "/api/translate");
+
+        ResponseEntity<ErrorResponse> response = handler.handleAccessDenied(
+                new AccessDeniedException("Denied"), request
+        );
+
+        assertEquals(HttpStatus.UNAUTHORIZED, response.getStatusCode());
+        assertEquals("Basic realm=\"Darija Translator\"", response.getHeaders().getFirst(HttpHeaders.WWW_AUTHENTICATE));
+        assertEquals(401, response.getBody().status());
+        assertEquals("/api/translate", response.getBody().path());
+    }
+
+    @Test
+    @DisplayName("Should keep 403 for authenticated users without the required role")
+    void testAuthenticatedAccessDeniedRemainsForbidden() {
+        SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken(
+                "alice", "password", List.of(new SimpleGrantedAuthority("ROLE_ADMIN"))
+        ));
+        MockHttpServletRequest request = new MockHttpServletRequest("POST", "/api/translate");
+
+        ResponseEntity<ErrorResponse> response = handler.handleAccessDenied(
+                new AccessDeniedException("Denied"), request
+        );
+
+        assertEquals(HttpStatus.FORBIDDEN, response.getStatusCode());
+        assertEquals(403, response.getBody().status());
+    }
 
     @Test
     @DisplayName("Should map LlmException to 502 Bad Gateway")
